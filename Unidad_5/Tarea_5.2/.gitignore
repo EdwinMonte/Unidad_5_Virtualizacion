@@ -1,0 +1,12 @@
+maquinas/
+evidencias/
+maquinas-prueba/
+*.iso
+*.vmdk
+*.vmem
+*.vmsd
+*.vmsn
+*.nvram
+*.log
+*.lck/
+

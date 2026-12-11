@@ -1,0 +1,41 @@
+services:
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+    expose: ["80"]
+    networks: [front]
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [front]
+    depends_on: [web]
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Crea .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Crea .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Cambia la clave de ejemplo}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+networks:
+  front: {}
+  data:
+    internal: true
+volumes:
+  postgres_data: {}
+  caddy_data: {}
+  caddy_config: {}
+

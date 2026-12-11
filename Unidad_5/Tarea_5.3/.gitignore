@@ -1,0 +1,9 @@
+*.iso
+*.ova
+*.vmdk
+*.qcow2
+.env
+secrets/
+backups/
+*.log
+

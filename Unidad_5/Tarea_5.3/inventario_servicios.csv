@@ -1,0 +1,8 @@
+servicio,host,protocolo,puerto,red,observacion
+DNS,srv-data,TCP/UDP,53,host-only,dominio interno lab.test
+DHCP,srv-data,UDP,67,host-only,solo VMnet aislada
+HTTPS,srv-app,TCP,443,host-only,proxy TLS de laboratorio
+Web interno,srv-app,TCP,8080,bridge de contenedores,backend del proxy
+PostgreSQL,srv-app,TCP,5432,bridge interno,demostración; no publicado al host
+NFSv4,srv-data,TCP,2049,host-only,exportación limitada a segmento privado
+
